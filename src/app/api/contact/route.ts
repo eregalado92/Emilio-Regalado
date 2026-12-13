@@ -1,0 +1,38 @@
+import { Resend } from "resend";
+import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100),
+  email: z.email("Enter a valid email"),
+  message: z.string().trim().min(10, "Message is too short").max(5000),
+});
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const result = contactSchema.safeParse(body);
+
+  if (!result.success) {
+    return Response.json(
+      { error: "Invalid input", issues: z.flattenError(result.error).fieldErrors },
+      { status: 400 }
+    );
+  }
+
+  const { name, email, message } = result.data;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
+  const { error } = await resend.emails.send({
+    from: "Portfolio <onboarding@resend.dev>",
+    to: process.env.CONTACT_TO_EMAIL!,
+    replyTo: email,
+    subject: `Portfolio message from ${name}`,
+    text: `From: ${name} <${email}>\n\n${message}`,
+  });
+
+  if (error) {
+    console.error("Resend error:", error);
+    return Response.json({ error: "Could not send message" }, { status: 500 });
+  }
+
+  return Response.json({ ok: true });
+}

@@ -1,3 +1,4 @@
+import ContactForm from "./contact-form";
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-6 px-6">
@@ -35,6 +36,7 @@ export default function Home() {
           LinkedIn
         </a>
       </div>
+      <ContactForm />
     </main>
   );
 }
