@@ -5,6 +5,7 @@ const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   email: z.email("Enter a valid email"),
   message: z.string().trim().min(10, "Message is too short").max(5000),
+  company: z.string().optional(),
 });
 
 export async function POST(request: Request) {
@@ -18,7 +19,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, message } = result.data;
+  const { name, email, message, company } = result.data;
+
+  if (company) {
+    return Response.json({ ok: true });
+  }
+
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   const { error } = await resend.emails.send({

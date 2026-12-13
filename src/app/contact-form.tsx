@@ -30,9 +30,13 @@ export default function ContactForm() {
       }
 
       const body = await response.json().catch(() => null);
-      const firstIssue = body?.issues ? Object.values(body.issues).flat()[0] : null;
+      const firstIssue = body?.issues
+        ? Object.values(body.issues).flat()[0]
+        : null;
       setErrorMessage(
-        typeof firstIssue === "string" ? firstIssue : "Something went wrong. Please try again."
+        typeof firstIssue === "string"
+          ? firstIssue
+          : "Something went wrong. Please try again.",
       );
       setStatus("error");
     } catch {
@@ -45,10 +49,35 @@ export default function ContactForm() {
     "w-full rounded-lg border border-zinc-300 bg-transparent px-4 py-3 text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:text-zinc-50";
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-xl flex-col gap-4">
-      <h2 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">Get in touch</h2>
-      <input name="name" placeholder="Your name" required maxLength={100} className={inputClass} />
-      <input name="email" type="email" placeholder="Your email" required className={inputClass} />
+    <form
+      onSubmit={handleSubmit}
+      className="flex w-full max-w-xl flex-col gap-4"
+    >
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px]"
+      />
+      <h2 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+        Get in touch
+      </h2>
+      <input
+        name="name"
+        placeholder="Your name"
+        required
+        maxLength={100}
+        className={inputClass}
+      />
+      <input
+        name="email"
+        type="email"
+        placeholder="Your email"
+        required
+        className={inputClass}
+      />
       <textarea
         name="message"
         placeholder="Your message"
@@ -66,9 +95,13 @@ export default function ContactForm() {
         {status === "sending" ? "Sending..." : "Send message"}
       </button>
       {status === "sent" && (
-        <p className="text-green-600 dark:text-green-400">Thanks! Your message was sent.</p>
+        <p className="text-green-600 dark:text-green-400">
+          Thanks! Your message was sent.
+        </p>
       )}
-      {status === "error" && <p className="text-red-600 dark:text-red-400">{errorMessage}</p>}
+      {status === "error" && (
+        <p className="text-red-600 dark:text-red-400">{errorMessage}</p>
+      )}
     </form>
   );
 }
