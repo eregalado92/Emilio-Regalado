@@ -1,3 +1,5 @@
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
 import { z } from "zod";
 
@@ -9,6 +11,22 @@ const contactSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const ratelimit = new Ratelimit({
+    redis: Redis.fromEnv(),
+    limiter: Ratelimit.slidingWindow(3, "1 h"),
+    prefix: "contact",
+  });
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const { success } = await ratelimit.limit(ip);
+
+  if (!success) {
+    return Response.json(
+      { error: "Too many messages. Please try again later." },
+      { status: 429 }
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const result = contactSchema.safeParse(body);
 

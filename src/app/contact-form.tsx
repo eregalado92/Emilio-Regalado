@@ -34,9 +34,7 @@ export default function ContactForm() {
         ? Object.values(body.issues).flat()[0]
         : null;
       setErrorMessage(
-        typeof firstIssue === "string"
-          ? firstIssue
-          : "Something went wrong. Please try again.",
+       typeof firstIssue === "string" ? firstIssue : body?.error ?? "Something went wrong. Please try again",
       );
       setStatus("error");
     } catch {
