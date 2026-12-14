@@ -336,3 +336,40 @@ h3 {
   opacity: 0.8;
   color: var(--blue);
 }
+
+.strip {
+  background: var(--btn);
+  color: #fff;
+  padding: 18px 0;
+  overflow: hidden;
+  cursor: default;
+}
+.marq {
+  display: flex;
+  width: max-content;
+  animation: mq 30s linear infinite;
+  font: 600 18px var(--font-grotesk), sans-serif;
+}
+.marq > span {
+  white-space: nowrap;
+}
+.marq .sep {
+  margin: 0 20px;
+  opacity: 0.6;
+}
+.strip:hover .marq {
+  animation-play-state: paused;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marq {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    padding: 0 24px;
+  }
+}

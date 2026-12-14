@@ -1,10 +1,12 @@
 import ContactForm from "./contact-form";
 import Hero from '@/components/Hero';
+import TechStrip from "@/components/TechStrip";
 
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col">
       <Hero />
+      <TechStrip />
 
       <section id="contact" className="mx-auto w-full max-w-3xl px-6 py-20">
         <ContactForm />
