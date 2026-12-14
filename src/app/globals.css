@@ -373,3 +373,223 @@ h3 {
     padding: 0 24px;
   }
 }
+
+.flow {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 96px 24px;
+}
+:root[data-theme="light"] .flow {
+  background: radial-gradient(60% 45% at 0% 10%, rgb(42 85 240 / 0.14), transparent 70%),
+    radial-gradient(45% 40% at 100% 90%, rgb(90 61 240 / 0.1), transparent 70%),
+    linear-gradient(180deg, #f4f6fc, #e7ecfb);
+}
+.flow-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.flow h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.flow .lead {
+  margin: 14px 0 40px;
+}
+.flowgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+}
+.sticky {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.diagram {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 22px 22px 18px 34px;
+  background: var(--zone);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+:root[data-theme="light"] .diagram {
+  background: linear-gradient(160deg, #ffffff, #eef2ff);
+  border-color: #b9c6f0;
+  box-shadow: 0 30px 60px -40px rgb(31 69 214 / 0.55);
+}
+.node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.node i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--zone);
+  font: 700 14px var(--font-jetbrains), monospace;
+  font-style: normal;
+  color: var(--blue);
+}
+.node b {
+  display: block;
+  font-family: var(--font-grotesk), sans-serif;
+}
+.node span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.node.on {
+  border-color: var(--blue);
+  box-shadow: 0 10px 30px -14px var(--blue);
+}
+.node.on i {
+  background: var(--btn);
+  color: #fff;
+  animation: flowping 1.2s ease-out infinite;
+}
+.node.done i {
+  background: color-mix(in srgb, var(--blue) 22%, var(--card));
+}
+@keyframes flowping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 0;
+  font: 500 12.5px var(--font-jetbrains), monospace;
+  color: var(--mute);
+}
+.readout b {
+  color: var(--blue);
+}
+.readout b.ok {
+  color: var(--ok);
+}
+
+.rail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.rail .base {
+  stroke: var(--line);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 4 5;
+}
+.rail .lit {
+  stroke: var(--blue);
+  stroke-width: 3;
+  fill: none;
+  filter: drop-shadow(0 0 4px var(--blue));
+}
+.rail .tick {
+  fill: var(--line);
+}
+.rail .tick.on {
+  fill: var(--blue);
+}
+.rail .pk {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px var(--blue));
+}
+
+.steps {
+  display: grid;
+  gap: 22vh;
+  padding: 8vh 0 20vh;
+}
+.step {
+  opacity: 0.35;
+  transform: translateX(24px);
+  transition: opacity 0.4s, transform 0.5s;
+}
+.step.on {
+  opacity: 1;
+  transform: none;
+}
+.step h3 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.step p {
+  color: var(--mute);
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.6;
+}
+.step code {
+  background: var(--zone);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: var(--font-jetbrains), monospace;
+}
+
+@media (max-width: 900px) {
+  .flowgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sticky {
+    top: 64px;
+    z-index: 5;
+  }
+  .diagram {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px 12px 30px;
+  }
+  .node {
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 4px;
+  }
+  .node > div {
+    display: none;
+  }
+  .readout {
+    grid-column: 1 / -1;
+  }
+  .steps {
+    gap: 48px;
+    padding: 24px 0;
+  }
+  .step {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .node {
+    transition: none;
+  }
+  .node.on i {
+    animation: none;
+  }
+}
