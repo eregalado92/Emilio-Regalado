@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import Nav from "@/components/Nav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -40,9 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <div className="fixed top-4 right-4 z-50">
-          <ThemeToggle />
-        </div>
+        <Nav />
         {children}
       </body>
     </html>
