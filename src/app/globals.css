@@ -68,7 +68,9 @@ body {
 }
 
 /* headings use the display font */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-grotesk), var(--font-inter), sans-serif;
   letter-spacing: -0.02em;
 }
@@ -77,7 +79,6 @@ h1, h2, h3 {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
-
 
 /* ---------- theme toggle (paste at the END of globals.css) ---------- */
 .theme-toggle {
@@ -120,4 +121,209 @@ h1, h2, h3 {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* ---------- hero (paste at the END of globals.css) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px 88px;
+  background: var(--zone);
+}
+/* soft cursor spotlight */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--sx, 70%) var(--sy, 40%),
+    rgb(91 124 255 / 0.16),
+    transparent 60%
+  );
+}
+.hero-wrap {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* status pill */
+.hstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  font-size: 14px;
+  color: var(--mute);
+  backdrop-filter: blur(6px);
+}
+.hstatus .tag {
+  background: var(--btn);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.hstatus .op {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.hstatus i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+}
+@media (max-width: 480px) {
+  .hstatus .op {
+    display: none;
+  }
+  .hstatus {
+    padding: 6px;
+  }
+}
+
+/* big headline: lines rise in, last word rotates */
+.hx {
+  margin: 22px 0;
+  font:
+    600 clamp(46px, 7.2vw, 96px) / 0.94 var(--font-grotesk),
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.hx .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.hx .ln > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hx .ln:nth-child(2) > span {
+  transition-delay: 0.12s;
+}
+.hero.ready .hx .ln > span {
+  transform: none;
+}
+.hx .soft {
+  color: var(--faint);
+  font-weight: 500;
+}
+.rot {
+  position: relative;
+  display: inline-grid;
+  vertical-align: bottom;
+}
+.rot b {
+  grid-area: 1 / 1;
+  font-weight: 700;
+  background: linear-gradient(100deg, #3d6bff, #8a5cff, #22c1ee, #3d6bff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hue 6s linear infinite;
+  opacity: 0;
+  transform: translateY(60%) rotateX(-70deg);
+  filter: blur(6px);
+  transition:
+    opacity 0.5s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s;
+}
+.rot b.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.rot b.off {
+  opacity: 0;
+  transform: translateY(-60%) rotateX(70deg);
+  filter: blur(6px);
+}
+@keyframes hue {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.lead {
+  color: var(--mute);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* buttons */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a55f0, #5a3df0);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 14px 34px -16px rgb(42 85 240 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.btn:hover {
+  filter: brightness(1.1);
+}
+.btn.alt {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn.alt:hover {
+  border-color: var(--blue);
+}
+
+/* count-up numbers */
+.hstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.hstats b {
+  display: block;
+  font:
+    600 30px var(--font-grotesk),
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.hstats span {
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx .ln > span,
+  .rot b {
+    transform: none !important;
+    transition: none;
+    animation: none;
+  }
 }
