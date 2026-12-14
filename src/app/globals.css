@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
+/* dark: classes follow our toggle, not the computer's setting */
+@custom-variant dark (&:where(html:not([data-theme="light"]) *));
+
+/* DARK theme (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #080b16;
+  --band: #0c1122;
+  --ink: #eef1fa;
+  --mute: #bcc4de;
+  --faint: #8e98bc;
+  --blue: #8aa6ff;
+  --btn: #2a55f0;
+  --zone: #10172e;
+  --line: #2c3a6c;
+  --card: #121a35;
+  --card2: #18224a;
+  --ok: #5ee08f;
+  --bad: #ff9a90;
 }
 
+/* LIGHT theme (when the toggle sets data-theme="light") */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --band: #eceff7;
+  --ink: #0b0e1a;
+  --mute: #394160;
+  --faint: #565f80;
+  --blue: #1f45d6;
+  --btn: #2a55f0;
+  --zone: #e8ecfa;
+  --line: #d0d7ec;
+  --card: #ffffff;
+  --card2: #f2f5fd;
+  --ok: #0b7a3e;
+  --bad: #b42318;
+}
+
+/* lets Tailwind use them: bg-bg, text-ink, text-mute, border-line, bg-card ... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-btn: var(--btn);
+  --color-zone: var(--zone);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-card2: var(--card2);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-grotesk);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* headings use the display font */
+h1, h2, h3 {
+  font-family: var(--font-grotesk), var(--font-inter), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+
+/* ---------- theme toggle (paste at the END of globals.css) ---------- */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--blue);
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-toggle.spin svg {
+  transform: rotate(360deg) scale(0.8);
+}
+.theme-toggle .sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .sun {
+  display: block;
+}
+:root[data-theme="light"] .theme-toggle .moon {
+  display: none;
+}
+
+/* the circle animation replaces the browser's default fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
