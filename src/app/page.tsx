@@ -4,6 +4,7 @@ import TechStrip from "@/components/TechStrip";
 import RequestFlow from "@/components/RequestFlow";
 import WorkCube from "@/components/WorkCube";
 import Experience from "@/components/Experience";
+import Contact from "@/components/Contact"
 
 export default function Home() {
   return (
@@ -13,10 +14,7 @@ export default function Home() {
       <WorkCube />
       <RequestFlow />
       <Experience />
-
-      <section id="contact" className="mx-auto w-full max-w-3xl px-6 py-20">
-        <ContactForm />
-              </section>
+      <Contact />
     </main>
   );
 }

@@ -7,8 +7,11 @@ const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   email: z.email("Enter a valid email"),
   message: z.string().trim().min(10, "Message is too short").max(5000),
+  topic: z.enum(["role", "contract", "hello"]).default("hello"),
   company: z.string().optional(),
 });
+
+const topicLabels = { role: "Full-time role", contract: "Contract", hello: "Just saying hi" };
 
 export async function POST(request: Request) {
   const ratelimit = new Ratelimit({
@@ -37,7 +40,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, message, company } = result.data;
+  const { name, email, message, topic, company } = result.data;
 
   if (company) {
     return Response.json({ ok: true });
@@ -49,7 +52,7 @@ export async function POST(request: Request) {
     from: "Portfolio <onboarding@resend.dev>",
     to: process.env.CONTACT_TO_EMAIL!,
     replyTo: email,
-    subject: `Portfolio message from ${name}`,
+    subject: `Portfolio: ${topicLabels[topic]} from ${name}`,
     text: `From: ${name} <${email}>\n\n${message}`,
   });
 
