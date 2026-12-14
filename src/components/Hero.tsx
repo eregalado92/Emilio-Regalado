@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ServiceMap from "./ServiceMap";
 
 const WORDS = ["fast.", "secure.", "reliable.", "boring."];
 
@@ -63,6 +64,7 @@ export default function Hero() {
       className={ready ? "hero ready" : "hero"}
       onPointerMove={onMove}
     >
+      <ServiceMap />
       <div className="hero-wrap">
         <div className="hstatus">
           <span className="tag">Full Stack Developer · Backend focus</span>
