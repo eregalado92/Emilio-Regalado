@@ -1,17 +1,12 @@
-// Your projects: the one place to edit them.
-// The Work section (cube + cards) and the case-study popups read from this file.
-// Cards link to the live production site (no GitHub links for client work).
-// Screenshots go in public/projects/ as wide 16:10 images (1600x1000 or larger).
-
 export type Project = {
-  slug: string; // short id, used in links
+  slug: string;
   title: string;
-  subtitle: string; // one line under the title
-  description: string; // 2-3 sentences
+  subtitle: string;
+  description: string;
   tech: string[];
-  image: string; // path inside public/, e.g. "/projects/solar.webp"
-  github?: string; // leave out if the repo is private
-  live?: string; // leave out if there is no live demo yet
+  image: string;
+  github?: string;
+  live?: string;
   status?: "In progress" | "Live" | "Archived";
   caseStudy: {
     problem: string;
@@ -27,7 +22,16 @@ export const projects: Project[] = [
     subtitle: "Job training and certification platform",
     description:
       "A production learning platform for aspiring software developers. I lead the backend and wrote about 70% of its 1,200+ commits: the API, auth, roles, database and deployment.",
-    tech: ["Next.js", "Node.js", "Prisma", "MySQL", "Azure", "JWT", "Jest", "Sentry"],
+    tech: [
+      "Next.js",
+      "Node.js",
+      "Prisma",
+      "MySQL",
+      "Azure",
+      "JWT",
+      "Jest",
+      "Sentry",
+    ],
     image: "/projects/era-academy.webp",
     live: "https://era-academy.dev/",
     status: "Live",
@@ -42,11 +46,20 @@ export const projects: Project[] = [
   },
   {
     slug: "dfgd",
-    title: "DFGD · Defense Federal Growth Division",
-    subtitle: "Public site, admin portal and training platform for a veteran-led defense firm",
+    title: "DFGD",
+    subtitle:
+      "Defense Federal Growth Division · site, admin portal and training platform",
     description:
-      "I built the backend: a typed Express API on Azure behind the Next.js site, powering lead capture and routing, an admin portal with permissions, CRM sync, analytics and an AI-assisted training platform.",
-    tech: ["TypeScript", "Express", "PostgreSQL", "Prisma", "Azure", "Microsoft Entra ID", "Vitest", "Next.js"],
+      "I built the backend: a typed Express API on Azure that powers lead routing, a permissioned admin portal, CRM sync, analytics and AI-assisted training.",
+    tech: [
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Azure",
+      "Entra ID",
+      "Vitest",
+    ],
     image: "/projects/dfgd.webp",
     live: "https://dfgd.vets4l.com/",
     status: "Live",
@@ -64,12 +77,22 @@ export const projects: Project[] = [
     subtitle: "Backend API that matches solar designs to a parts catalog",
     description:
       "A typed REST API that pulls a solar design, matches each component to a parts catalog by name and SKU, and returns a pricing and compliance report. Built from scratch with sample data.",
-    tech: ["TypeScript", "Node.js", "PostgreSQL", "Prisma", "Redis", "Docker", "Azure"],
+    tech: [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Docker",
+      "Azure",
+    ],
     image: "/projects/solar.webp",
     status: "In progress",
     caseStudy: {
-      problem: "Comparing design parts to a catalog by hand, one line at a time, is slow and error-prone.",
-      solution: "A matching engine with fallbacks, seeded from Excel, behind a documented, rate-limited API.",
+      problem:
+        "Comparing design parts to a catalog by hand, one line at a time, is slow and error-prone.",
+      solution:
+        "A matching engine with fallbacks, seeded from Excel, behind a documented, rate-limited API.",
       result: "Write the real result once it is deployed.",
     },
   },
@@ -82,8 +105,10 @@ export const projects: Project[] = [
     tech: ["Node.js", "Express", "MySQL", "JWT"],
     image: "/projects/commerce.webp",
     caseStudy: {
-      problem: "Students needed a realistic backend to learn auth, roles and data modeling.",
-      solution: "A clean layered API with role-checked routes and real store features.",
+      problem:
+        "Students needed a realistic backend to learn auth, roles and data modeling.",
+      solution:
+        "A clean layered API with role-checked routes and real store features.",
       result: "Used to teach a full backend course.",
     },
   },
