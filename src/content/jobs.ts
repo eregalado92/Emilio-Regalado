@@ -1,6 +1,7 @@
 export type Job = {
   title: string;
   company: string;
+  short?: string; 
   dates: string;
   location: string;
   highlights: string[]; 
@@ -29,6 +30,27 @@ export const jobs: Job[] = [
       "Leading the v2 upgrade to PostgreSQL, Argon2 password hashing, and Azure Pipelines",
     ],
     tech: ["Node.js", "Next.js", "Prisma", "MySQL", "PostgreSQL", "Azure", "JWT", "Sentry"],
+  },
+  {
+    title: "Freelance Backend Developer",
+    company: "Defense Federal Growth Division",
+    short: "DFGD",
+    dates: "09/2026 – Present",
+    location: "Remote · via Vets4L",
+    highlights: [
+      "Backend for a public site, admin portal and training platform",
+      "About 175 API endpoints on Express, PostgreSQL and Prisma",
+      "Microsoft Entra ID sign-in, CRM sync, 290+ test files",
+    ],
+    bullets: [
+      "Backend developer for the public website, admin portal and training platform, working with a frontend developer",
+      "Built an Express 5 and TypeScript API (about 175 endpoints) on Azure App Service, with PostgreSQL and Prisma (36 models, 48 migrations)",
+      "Implemented Microsoft Entra ID sign-in with role and permission checks on every protected route",
+      "Built lead capture and routing with Azure Communication Services email and Monday.com CRM sync through an outbox and scheduled jobs",
+      "Added file uploads to Azure Blob Storage, site visit analytics, and AI-assisted training with a usage ledger",
+      "Covered the API with 290+ Vitest test files",
+    ],
+    tech: ["TypeScript", "Express", "PostgreSQL", "Prisma", "Azure", "Entra ID", "Vitest"],
   },
   {
     title: "Backend Developer (Contract)",
