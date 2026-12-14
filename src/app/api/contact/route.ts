@@ -11,32 +11,40 @@ const contactSchema = z.object({
   company: z.string().optional(),
 });
 
-const topicLabels = { role: "Full-time role", contract: "Contract", hello: "Just saying hi" };
+const topicLabels = {
+  role: "Full-time role",
+  contract: "Contract",
+  hello: "Just saying hi",
+};
 
 export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const result = contactSchema.safeParse(body);
+
+  if (!result.success) {
+    return Response.json(
+      {
+        error: "Invalid input",
+        issues: z.flattenError(result.error).fieldErrors,
+      },
+      { status: 400 },
+    );
+  }
+
   const ratelimit = new Ratelimit({
     redis: Redis.fromEnv(),
     limiter: Ratelimit.slidingWindow(3, "1 h"),
     prefix: "contact",
   });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const { success } = await ratelimit.limit(ip);
 
   if (!success) {
     return Response.json(
       { error: "Too many messages. Please try again later." },
-      { status: 429 }
-    );
-  }
-
-  const body = await request.json().catch(() => null);
-  const result = contactSchema.safeParse(body);
-
-  if (!result.success) {
-    return Response.json(
-      { error: "Invalid input", issues: z.flattenError(result.error).fieldErrors },
-      { status: 400 }
+      { status: 429 },
     );
   }
 
