@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import Intro from "@/components/Intro";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -35,11 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("theme")==="light")d.dataset.theme="light";d.dataset.intro=sessionStorage.getItem("introSeen")||matchMedia("(prefers-reduced-motion: reduce)").matches?"skip":"play"}catch(e){}`,
           }}
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <Intro />
         <Nav />
         {children}
       </body>

@@ -2124,3 +2124,95 @@ html {
     scroll-behavior: auto;
   }
 }
+
+#intro {
+  display: none;
+}
+html[data-intro="play"] {
+  overflow: hidden; 
+}
+html[data-intro="play"] #intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: #eaf0ff;
+  background: #04060e;
+  transition: opacity 0.9s ease;
+}
+#intro.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+#intro .warp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#intro .flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #fff;
+  pointer-events: none;
+}
+#intro .ttl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.8s ease, transform 1.2s ease;
+}
+#intro .ttl.on {
+  opacity: 1;
+  transform: none;
+}
+#intro .ttl-name {
+  margin: 0;
+  font: 600 clamp(44px, 8vw, 96px) / 1 var(--font-grotesk), sans-serif;
+  letter-spacing: -0.02em;
+  color: #0b1020;
+}
+#intro .ttl-sub {
+  margin: 0;
+  font: 500 15px var(--font-jetbrains), monospace;
+  color: #1240e0;
+}
+#intro .boot {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  padding: 8px 12px;
+  font: 13px/1.7 var(--font-jetbrains), monospace;
+  color: #8fb0ff;
+  white-space: pre;
+  background: rgb(4 6 14 / 0.7);
+  border-radius: 8px;
+}
+#intro .boot .ok {
+  color: #4ade80;
+}
+#intro .skip {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+#intro .skip:hover {
+  background: rgb(255 255 255 / 0.18);
+}

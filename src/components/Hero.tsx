@@ -26,18 +26,24 @@ export default function Hero() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const t = setTimeout(() => setReady(true), 100);
-
-    const t0 = performance.now();
-    const duration = reduce ? 0 : 1400;
     let raf = 0;
-    const tick = (now: number) => {
-      const k = duration ? Math.min(1, (now - t0) / duration) : 1;
-      const ease = 1 - Math.pow(1 - k, 3);
-      setCounts(STATS.map((s) => Math.round(s.n * ease)));
-      if (k < 1) raf = requestAnimationFrame(tick);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const begin = () => {
+      t = setTimeout(() => setReady(true), 100);
+      const t0 = performance.now();
+      const duration = reduce ? 0 : 1400;
+      const tick = (now: number) => {
+        const k = duration ? Math.min(1, (now - t0) / duration) : 1;
+        const ease = 1 - Math.pow(1 - k, 3);
+        setCounts(STATS.map((s) => Math.round(s.n * ease)));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    const introPlaying = document.documentElement.dataset.intro === "play";
+    if (introPlaying)
+      window.addEventListener("introdone", begin, { once: true });
+    else begin();
 
     const id = reduce
       ? undefined
@@ -46,6 +52,7 @@ export default function Hero() {
     return () => {
       clearTimeout(t);
       cancelAnimationFrame(raf);
+      window.removeEventListener("introdone", begin);
       if (id) clearInterval(id);
     };
   }, []);
