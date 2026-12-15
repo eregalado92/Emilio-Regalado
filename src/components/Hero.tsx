@@ -123,7 +123,7 @@ export default function Hero() {
           </p>
 
           <div className="btns">
-            <a className="btn" href="#contact">
+            <a className="btn" href="/contact">
               Get in touch
             </a>
             <a className="btn alt" href="/Emilio_Regalado_Resume.pdf" download>
