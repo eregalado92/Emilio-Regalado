@@ -76,7 +76,7 @@ function Shot({ p }: { p: Project }) {
   const check = (img: HTMLImageElement | null) => {
     if (img && img.complete && img.naturalWidth === 0) setMissing(true);
   };
-  if (missing)
+    if (missing || !p.image)
     return (
       <div className="shot-ph">
         <b>{p.title}</b>
@@ -216,7 +216,7 @@ export default function WorkCube() {
         t.style.opacity = String(txt);
         t.style.transform = `translateY(${(1 - txt) * 18}px)`;
         c!.style.pointerEvents = txt > 0.95 ? "auto" : "none";
-        c!.setAttribute("aria-hidden", String(txt < 0.5));
+        c!.inert = txt < 0.5;
       });
 
       capRef.current!.classList.toggle("compact", p >= OPEN);

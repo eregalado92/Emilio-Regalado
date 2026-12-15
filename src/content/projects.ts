@@ -86,7 +86,7 @@ export const projects: Project[] = [
       "Docker",
       "Azure",
     ],
-    image: "/projects/solar.webp",
+    image: "",
     status: "In progress",
     caseStudy: {
       problem:
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     description:
       "A store backend with routes, controllers and middleware, JWT authentication, role-based permissions, orders, reviews and reports. I designed it as the capstone for a backend course I taught.",
     tech: ["Node.js", "Express", "MySQL", "JWT"],
-    image: "/projects/commerce.webp",
+    image: "",
     caseStudy: {
       problem:
         "Students needed a realistic backend to learn auth, roles and data modeling.",

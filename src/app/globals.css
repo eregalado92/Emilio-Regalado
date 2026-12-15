@@ -534,7 +534,7 @@ h3 {
   padding: 8vh 0 20vh;
 }
 .step {
-  opacity: 0.35;
+  opacity: 0.65;
   transform: translateX(24px);
   transition:
     opacity 0.4s,
@@ -2116,7 +2116,7 @@ dialog.case::backdrop {
   }
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 64px;
 }
 @media (prefers-reduced-motion: reduce) {
